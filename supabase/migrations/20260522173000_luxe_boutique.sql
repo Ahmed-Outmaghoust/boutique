@@ -1,0 +1,1 @@
+-- Historical migration placeholder kept so the remote migration history stays aligned.

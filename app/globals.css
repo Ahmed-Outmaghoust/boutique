@@ -1,68 +1,148 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
+:root {
+  --background: #f4f6f8;
+  --foreground: #111827;
+  --card: #ffffff;
+  --muted: #eef2f6;
+  --muted-foreground: #65758b;
+  --primary: #050505;
+  --primary-foreground: #ffffff;
+  --secondary: #8a6616;
+  --secondary-foreground: #ffffff;
+  --accent: #a97b16;
+  --accent-soft: #f2e7c7;
+  --border: #e2e8f0;
+  --danger: #d92d20;
+  --success: #16a34a;
+  --navy: #111c31;
+  --navy-soft: #1c2941;
+  --surface-product: #f3f4f6;
 }
 
-@layer base {
-  * {
-    @apply border-border;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-border: var(--border);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-surface-product: var(--surface-product);
+  --font-sans: var(--font-montserrat);
+  --font-serif: var(--font-playfair);
+  --font-display: var(--font-playfair);
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-montserrat), Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button svg,
+a svg {
+  stroke-width: 1.65;
+}
+
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-10;
   }
-  body {
-    @apply bg-background text-foreground;
+
+  .brand-logo {
+    @apply font-display text-[28px] font-bold leading-none tracking-[-0.04em] text-primary;
+  }
+
+  .nav-link {
+    @apply relative text-[12px] font-medium text-slate-700 transition hover:text-primary;
+  }
+
+  .nav-link[data-active="true"]::after {
+    content: "";
+    @apply absolute -bottom-3 left-0 right-0 h-0.5 bg-primary;
+  }
+
+  .surface {
+    @apply rounded-md border border-border bg-card shadow-[0_14px_34px_rgba(15,23,42,0.06)];
+  }
+
+  .dashboard-card {
+    @apply rounded-lg border border-border bg-card p-5 shadow-[0_12px_26px_rgba(15,23,42,0.05)];
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-accent;
+  }
+
+  .page-title {
+    @apply font-display text-4xl font-bold tracking-[-0.04em] text-primary md:text-5xl;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-bold tracking-[-0.04em] text-primary;
+  }
+
+  .product-image-shell {
+    @apply rounded-md bg-surface-product;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em];
+  }
+
+  .price-range input[type="range"] {
+    @apply pointer-events-none absolute left-0 top-0 h-8 w-full appearance-none bg-transparent;
+  }
+
+  .price-range input[type="range"]::-webkit-slider-thumb {
+    @apply pointer-events-auto h-3 w-3 appearance-none rounded-full border-0 bg-accent shadow-[0_2px_8px_rgba(15,23,42,0.18)];
+  }
+
+  .price-range input[type="range"]::-moz-range-thumb {
+    @apply pointer-events-auto h-3 w-3 rounded-full border-0 bg-accent shadow-[0_2px_8px_rgba(15,23,42,0.18)];
+  }
+
+  .price-range input[type="range"]::-webkit-slider-runnable-track {
+    @apply h-1 appearance-none bg-transparent;
+  }
+
+  .price-range input[type="range"]::-moz-range-track {
+    @apply h-1 bg-transparent;
   }
 }
